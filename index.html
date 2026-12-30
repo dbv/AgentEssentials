@@ -15,8 +15,13 @@
 
   <script>
     (function () {
+      var base = location.pathname + location.search;
+      if (/^#?\/?$/.test(location.hash)) {
+        location.replace(base + '#/markdown/00_总览与学习路线');
+        return;
+      }
       var m = location.hash.match(/^#\/(\d{2}_[^?]*)(\?.*)?$/);
-      if (m) location.replace(location.pathname + location.search + '#/markdown/' + m[1] + (m[2] || ''));
+      if (m) location.replace(base + '#/markdown/' + m[1] + (m[2] || ''));
     })();
     var tocHeads = [];
     function buildToc() {
@@ -63,6 +68,7 @@
     window.$docsify = {
       name: 'AgentEssentials',
       homepage: 'markdown/00_总览与学习路线.md',
+      relativePath: true,
       loadSidebar: true,
       alias: { '/.*/_sidebar.md': '/markdown/_sidebar.md' },
       subMaxLevel: 0,
