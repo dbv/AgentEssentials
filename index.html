@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>AgentEssentials · 软件开发与 AI Agent 学习笔记</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+  <meta name="description" content="软件开发与 AI Agent 知识点整理：Agent、大模型、RAG、MCP、Java 并发、JVM、数据库、缓存、消息队列、分布式与前端。">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
+  <link rel="stylesheet" href="assets/reader.css">
+</head>
+<body>
+  <div id="read-progress"></div>
+  <div id="app">加载中…</div>
+  <button id="to-top" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
+
+  <script>
+    var tocHeads = [];
+    function buildToc() {
+      document.querySelectorAll('.toc-sub').forEach(function (n) { n.remove(); });
+      tocHeads = [];
+      var link = document.querySelector('.sidebar-nav li.active > a');
+      var heads = document.querySelectorAll('.markdown-section h2[id], .markdown-section h3[id]');
+      if (!link || !heads.length) return;
+      var page = location.hash.split('?')[0];
+      var ul = document.createElement('ul');
+      ul.className = 'toc-sub';
+      heads.forEach(function (h) {
+        var li = document.createElement('li');
+        li.className = 'toc-' + h.tagName.toLowerCase();
+        var a = document.createElement('a');
+        a.href = page + '?id=' + encodeURIComponent(h.id);
+        a.title = a.textContent = h.textContent.trim();
+        li.appendChild(a);
+        ul.appendChild(li);
+        tocHeads.push({ el: h, li: li });
+      });
+      link.parentNode.appendChild(ul);
+      updateToc();
+    }
+    function updateToc() {
+      if (!tocHeads.length) return;
+      var cur = tocHeads[0];
+      for (var i = 0; i < tocHeads.length; i++) {
+        if (tocHeads[i].el.getBoundingClientRect().top <= 120) cur = tocHeads[i]; else break;
+      }
+      tocHeads.forEach(function (t) { t.li.classList.toggle('current', t === cur); });
+      var box = document.querySelector('.sidebar');
+      var r = cur.li.getBoundingClientRect(), b = box.getBoundingClientRect();
+      if (r.top < b.top + 60 || r.bottom > b.bottom - 20) {
+        box.scrollTop += r.top - b.top - b.height / 3;
+      }
+    }
+    var tocTimer;
+    document.addEventListener('scroll', function () {
+      clearTimeout(tocTimer);
+      tocTimer = setTimeout(updateToc, 60);
+    }, true);
+
+    window.$docsify = {
+      name: 'AgentEssentials',
+      homepage: 'markdown/00_总览与学习路线.md',
+      loadSidebar: true,
+      alias: { '/.*/_sidebar.md': '/markdown/_sidebar.md' },
+      subMaxLevel: 0,
+      auto2top: true,
+      noEmoji: true,
+      markdown: { breaks: true },
+      search: {
+        maxAge: 86400000,
+        paths: 'auto',
+        depth: 3,
+        placeholder: '搜索知识点…',
+        noData: '没有找到相关内容',
+        hideOtherSidebarContent: false
+      },
+      copyCode: {
+        buttonText: '复制',
+        errorText: '失败',
+        successText: '已复制'
+      },
+      pagination: {
+        previousText: '上一篇',
+        nextText: '下一篇',
+        crossChapter: true,
+        crossChapterText: true
+      },
+      plugins: [
+        function (hook) {
+          hook.afterEach(function (html) {
+            return html
+              .replace(/<table>/g, '<div class="table-wrap"><table>')
+              .replace(/<\/table>/g, '</table></div>');
+          });
+          hook.doneEach(function () {
+            document.title = (document.querySelector('.markdown-section h1') || {}).textContent
+              ? document.querySelector('.markdown-section h1').textContent + ' · AgentEssentials'
+              : 'AgentEssentials · 软件开发与 AI Agent 学习笔记';
+            buildToc();
+          });
+        }
+      ]
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify/lib/plugins/search.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-copy-code@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-pagination/dist/docsify-pagination.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-bash.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-java.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-python.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-sql.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-json.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-javascript.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-typescript.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-go.min.js"></script>
+
+  <script>
+    (function () {
+      var bar = document.getElementById('read-progress');
+      var btn = document.getElementById('to-top');
+      function onScroll(e) {
+        var t = e.target;
+        var top, max;
+        if (t === document || t === document.documentElement || t === document.body) {
+          top = window.pageYOffset;
+          max = document.documentElement.scrollHeight - window.innerHeight;
+        } else if (t.classList && t.classList.contains('content')) {
+          top = t.scrollTop;
+          max = t.scrollHeight - t.clientHeight;
+        } else {
+          return;
+        }
+        bar.style.width = (max > 0 ? Math.min(100, top / max * 100) : 0) + '%';
+        btn.classList.toggle('show', top > 600);
+      }
+      document.addEventListener('scroll', onScroll, true);
+      btn.addEventListener('click', function () {
+        var c = document.querySelector('.content');
+        if (c) c.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>
