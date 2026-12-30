@@ -14,6 +14,10 @@
   <button id="to-top" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
 
   <script>
+    (function () {
+      var m = location.hash.match(/^#\/(\d{2}_[^?]*)(\?.*)?$/);
+      if (m) location.replace(location.pathname + location.search + '#/markdown/' + m[1] + (m[2] || ''));
+    })();
     var tocHeads = [];
     function buildToc() {
       document.querySelectorAll('.toc-sub').forEach(function (n) { n.remove(); });
