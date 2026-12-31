@@ -37,7 +37,7 @@ body { background: var(--paper); font-family: var(--font-body); color: var(--tex
 .sidebar-nav > ul > li:first-child > p > a { display: inline-block; }
 .sidebar-nav .fold-hint { color: var(--muted); font-size: 12px; font-weight: 400; white-space: nowrap; cursor: pointer; }
 .sidebar-nav .fold-hint:hover { color: var(--accent); }
-.sidebar-nav.collapsed > ul > li:not(:first-child), .sidebar-nav.collapsed .toc-sub { display: none; }
+.sidebar-nav.collapsed > ul > li > ul { display: none; }
 /* 当前篇目录：二级 / 三级标题 */
 .sidebar-nav .toc-sub { margin: 2px 0 8px 10px; padding: 0 0 0 8px; border-left: 1px solid var(--border); }
 .sidebar-nav .toc-sub li { margin: 0; }
