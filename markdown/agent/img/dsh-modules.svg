@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" font-family="PingFang SC, Microsoft YaHei, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5f6368"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="840" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <text x="600" y="30" text-anchor="middle" font-size="22" font-weight="bold" fill="#202124">DeepSeek Harness · 模块调用关系图</text>
+  <text x="600" y="50" text-anchor="middle" font-size="13" fill="#5f6368">以 core/agent-loop（Driver）为中心；各服务通过 ctx.&lt;key&gt; 解耦，能力接缝可整体替换</text>
+
+  <!-- ============ 触发源层 ============ -->
+  <rect x="60" y="70" width="200" height="44" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.4"/>
+  <text x="160" y="96" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d47a1">UI（Web Client）</text>
+
+  <rect x="290" y="70" width="150" height="44" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.4"/>
+  <text x="365" y="96" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d47a1">TS / Python SDK</text>
+
+  <rect x="470" y="70" width="150" height="44" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.4"/>
+  <text x="545" y="96" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d47a1">ACP 服务器</text>
+
+  <rect x="650" y="70" width="190" height="44" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.4"/>
+  <text x="745" y="96" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d47a1">API Gateway</text>
+
+  <rect x="870" y="70" width="160" height="44" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.4"/>
+  <text x="950" y="96" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d47a1">Webhook</text>
+
+  <!-- 总线 -->
+  <line x1="160" y1="114" x2="160" y2="130" stroke="#5f6368" stroke-width="1.4"/>
+  <line x1="365" y1="114" x2="365" y2="130" stroke="#5f6368" stroke-width="1.4"/>
+  <line x1="545" y1="114" x2="545" y2="130" stroke="#5f6368" stroke-width="1.4"/>
+  <line x1="745" y1="114" x2="745" y2="130" stroke="#5f6368" stroke-width="1.4"/>
+  <line x1="950" y1="114" x2="950" y2="130" stroke="#5f6368" stroke-width="1.4"/>
+  <line x1="160" y1="130" x2="950" y2="130" stroke="#5f6368" stroke-width="1.4"/>
+  <line x1="600" y1="130" x2="600" y2="148" stroke="#5f6368" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="610" y="142" font-size="12" fill="#5f6368">create / createFromData / resume</text>
+
+  <!-- ============ core/agent ============ -->
+  <rect x="400" y="150" width="400" height="52" rx="10" fill="#fff3e0" stroke="#e65100" stroke-width="1.6"/>
+  <text x="600" y="171" text-anchor="middle" font-size="15" font-weight="bold" fill="#bf360c">core/agent — ctx.agents</text>
+  <text x="600" y="190" text-anchor="middle" font-size="12.5" fill="#7a3b00">Agent 注册表 / 句柄 / agent/* 事件</text>
+
+  <line x1="600" y1="202" x2="600" y2="240" stroke="#5f6368" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="610" y="224" font-size="12" fill="#5f6368">注册 AgentFactory（agent-loop 是 Agent 契约的实现）</text>
+
+  <!-- ============ core/agent-loop ============ -->
+  <rect x="300" y="242" width="600" height="150" rx="12" fill="#fff8e1" stroke="#f9a825" stroke-width="1.8"/>
+  <text x="600" y="264" text-anchor="middle" font-size="15" font-weight="bold" fill="#7a5c00">core/agent-loop — ctx.agentLoop（默认 Driver）</text>
+  <text x="600" y="288" text-anchor="middle" font-size="13" fill="#5f6368">claim 输入 → turn/start → agent/pre-step → step/start</text>
+  <text x="600" y="308" text-anchor="middle" font-size="13" fill="#5f6368">agent/request → prepareCall → llm/stream → agent/request-finish</text>
+  <text x="600" y="328" text-anchor="middle" font-size="13" fill="#5f6368">→ tools 执行（tool/call … tool/result）→ step/end → turn/end</text>
+  <text x="600" y="366" text-anchor="middle" font-size="12" fill="#7a5c00">组装系统提示词 · 派生历史 · 派发工具 · 回写会话日志</text>
+
+  <!-- ============ 核心服务层 ============ -->
+  <rect x="40" y="450" width="250" height="64" rx="10" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.6"/>
+  <text x="165" y="476" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#174ea6">core/session</text>
+  <text x="165" y="497" text-anchor="middle" font-size="12.5" fill="#5f6368">ctx.sessions · 会话日志</text>
+
+  <rect x="320" y="450" width="250" height="64" rx="10" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.6"/>
+  <text x="445" y="476" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#174ea6">core/system-prompt</text>
+  <text x="445" y="497" text-anchor="middle" font-size="12.5" fill="#5f6368">ctx.systemPrompt · 组装</text>
+
+  <rect x="600" y="450" width="250" height="64" rx="10" fill="#f3e8fd" stroke="#7627bb" stroke-width="1.6"/>
+  <text x="725" y="476" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#4a148c">core/tools</text>
+  <text x="725" y="497" text-anchor="middle" font-size="12.5" fill="#5f6368">ctx.tools · 注册表+执行</text>
+
+  <rect x="880" y="450" width="250" height="64" rx="10" fill="#e6f4ea" stroke="#188038" stroke-width="1.6"/>
+  <text x="1005" y="476" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#137333">llm/llm</text>
+  <text x="1005" y="497" text-anchor="middle" font-size="12.5" fill="#5f6368">ctx.llm · 流+适配器</text>
+
+  <!-- 箭头：agent-loop → 核心服务 -->
+  <line x1="360" y1="392" x2="165" y2="448" stroke="#5f6368" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="215" y="412" text-anchor="middle" font-size="11.5" fill="#1a73e8">append / deriveMessages</text>
+
+  <line x1="520" y1="392" x2="445" y2="448" stroke="#5f6368" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="492" y="412" text-anchor="middle" font-size="11.5" fill="#1a73e8">assemble sections</text>
+
+  <line x1="680" y1="392" x2="725" y2="448" stroke="#5f6368" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="710" y="412" text-anchor="middle" font-size="11.5" fill="#7627bb">execute()</text>
+
+  <line x1="840" y1="392" x2="1005" y2="448" stroke="#5f6368" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="925" y="412" text-anchor="middle" font-size="11.5" fill="#188038">llm/stream</text>
+
+  <!-- ============ 持久化后端（session 下方） ============ -->
+  <rect x="40" y="580" width="250" height="44" rx="10" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.4"/>
+  <text x="165" y="607" text-anchor="middle" font-size="13.5" fill="#174ea6">session-persistence（接缝）</text>
+
+  <rect x="40" y="636" width="250" height="44" rx="10" fill="#f1f3f4" stroke="#5f6368" stroke-width="1.4"/>
+  <text x="165" y="663" text-anchor="middle" font-size="13.5" fill="#3c4043">JSONL / SQLite 后端</text>
+
+  <rect x="40" y="692" width="250" height="44" rx="10" fill="#f1f3f4" stroke="#5f6368" stroke-width="1.4"/>
+  <text x="165" y="719" text-anchor="middle" font-size="13.5" fill="#3c4043">session-projection（投影）</text>
+
+  <line x1="165" y1="514" x2="165" y2="578" stroke="#5f6368" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="178" y="548" font-size="11.5" fill="#1a73e8">SessionHandle 持久化</text>
+
+  <!-- ============ 能力接缝（tools 下方） ============ -->
+  <rect x="580" y="580" width="580" height="160" rx="12" fill="#fafafa" stroke="#9aa0a6" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="870" y="600" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#5f6368">能力接缝（Capability Seam）＝ 服务定义 + 提供商 + 消费者</text>
+
+  <rect x="592" y="612" width="170" height="42" rx="8" fill="#f3e8fd" stroke="#7627bb" stroke-width="1.2"/>
+  <text x="677" y="637" text-anchor="middle" font-size="13" fill="#4a148c">fs · 文件系统</text>
+  <rect x="775" y="612" width="170" height="42" rx="8" fill="#f3e8fd" stroke="#7627bb" stroke-width="1.2"/>
+  <text x="860" y="637" text-anchor="middle" font-size="13" fill="#4a148c">shell · 命令</text>
+  <rect x="958" y="612" width="190" height="42" rx="8" fill="#f3e8fd" stroke="#7627bb" stroke-width="1.2"/>
+  <text x="1053" y="637" text-anchor="middle" font-size="13" fill="#4a148c">subprocess · 子进程</text>
+
+  <rect x="592" y="668" width="170" height="42" rx="8" fill="#f3e8fd" stroke="#7627bb" stroke-width="1.2"/>
+  <text x="677" y="693" text-anchor="middle" font-size="13" fill="#4a148c">sandbox · 沙箱</text>
+  <rect x="775" y="668" width="170" height="42" rx="8" fill="#f3e8fd" stroke="#7627bb" stroke-width="1.2"/>
+  <text x="860" y="693" text-anchor="middle" font-size="13" fill="#4a148c">web · 网络</text>
+  <rect x="958" y="668" width="190" height="42" rx="8" fill="#f3e8fd" stroke="#7627bb" stroke-width="1.2"/>
+  <text x="1053" y="693" text-anchor="middle" font-size="13" fill="#4a148c">subagent · 子代理</text>
+
+  <text x="870" y="732" text-anchor="middle" font-size="11.5" fill="#9aa0a6">… 以及 lsp / skill / terminal / mcp / jobs / document 等</text>
+
+  <line x1="725" y1="514" x2="725" y2="578" stroke="#5f6368" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="740" y="548" font-size="11.5" fill="#7627bb">通过 ctx.tools 调用</text>
+
+  <!-- ============ 图例 ============ -->
+  <rect x="60" y="786" width="18" height="14" rx="3" fill="#fff3e0" stroke="#e65100"/>
+  <text x="84" y="798" font-size="12.5" fill="#5f6368">Agent 层（注册表 / 句柄）</text>
+  <rect x="240" y="786" width="18" height="14" rx="3" fill="#fff8e1" stroke="#f9a825"/>
+  <text x="264" y="798" font-size="12.5" fill="#5f6368">驱动层（agent-loop）</text>
+  <rect x="410" y="786" width="18" height="14" rx="3" fill="#e8f0fe" stroke="#1a73e8"/>
+  <text x="434" y="798" font-size="12.5" fill="#5f6368">核心服务</text>
+  <rect x="530" y="786" width="18" height="14" rx="3" fill="#f3e8fd" stroke="#7627bb"/>
+  <text x="554" y="798" font-size="12.5" fill="#5f6368">工具 / 能力接缝</text>
+  <rect x="680" y="786" width="18" height="14" rx="3" fill="#f1f3f4" stroke="#5f6368"/>
+  <text x="704" y="798" font-size="12.5" fill="#5f6368">持久化后端</text>
+  <rect x="810" y="786" width="18" height="14" rx="3" fill="#e3f2fd" stroke="#1565c0"/>
+  <text x="834" y="798" font-size="12.5" fill="#5f6368">触发源（入口）</text>
+</svg>

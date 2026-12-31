@@ -1,4 +1,4 @@
-- [总览与学习路线](/markdown/00_总览与学习路线.md)
+- [总览与学习路线](/markdown/00_总览与学习路线.md) <span class="fold-hint">&lt;点击折叠&gt;</span>
 
 - **AI 与智能体**
   - [01 AI Agent 核心原理](/markdown/01_AI_Agent核心原理.md)
@@ -8,6 +8,28 @@
   - [05 AI 工程工具链与框架](/markdown/05_AI工程工具链与框架.md)
   - [06 AI 编程与 VibeCoding](/markdown/06_AI编程与VibeCoding.md)
   - [07 AI 落地与职业发展](/markdown/07_AI落地_FDE与职业发展.md)
+
+- **智能体的细节**
+  - [A01 智能体执行循环](/markdown/agent/01_Agent执行循环.md)
+  - [A02 工具调用系统](/markdown/agent/02_工具调用系统.md)
+  - [A03 上下文管理系统](/markdown/agent/03_上下文管理系统.md)
+  - [A04 任务规划与分解](/markdown/agent/04_任务规划与分解.md)
+  - [A05 状态管理与执行控制](/markdown/agent/05_状态管理与执行控制.md)
+  - [A06 记忆系统](/markdown/agent/06_记忆系统.md)
+  - [A07 模型适配与推理层](/markdown/agent/07_模型适配与推理层.md)
+  - [A08 执行环境与沙箱](/markdown/agent/08_执行环境与沙箱.md)
+  - [A09 反馈与自我修正](/markdown/agent/09_反馈与自我修正.md)
+  - [A10 权限与安全控制](/markdown/agent/10_权限与安全控制.md)
+  - [A11 多智能体协作](/markdown/agent/11_多智能体协作.md)
+  - [A12 技能系统](/markdown/agent/12_技能系统.md)
+  - [A13 知识检索系统](/markdown/agent/13_知识检索系统.md)
+  - [A14 任务持久化与恢复](/markdown/agent/14_任务持久化与恢复.md)
+  - [A15 可观测性](/markdown/agent/15_可观测性.md)
+  - [A16 评估](/markdown/agent/16_评估.md)
+  - [A17 人机交互系统](/markdown/agent/17_人机交互系统.md)
+  - [A18 事件与消息系统](/markdown/agent/18_事件与消息系统.md)
+  - [A19 缓存与性能优化](/markdown/agent/19_缓存与性能优化.md)
+  - [A20 会话管理](/markdown/agent/20_会话管理.md)
 
 - **Java 后端与中间件**
   - [08 Java 并发与 JUC](/markdown/08_Java并发与JUC.md)
